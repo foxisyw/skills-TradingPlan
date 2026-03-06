@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Execution Progress</title>
+  <link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+  <h1 class="mb-12">執行進度</h1>
+
+  <!-- Balance Before -->
+  <div class="card" id="balance-card" style="display:none;">
+    <div class="grid-2">
+      <div><span class="muted">可用 USDT</span><br><strong id="bal-available">--</strong></div>
+      <div><span class="muted">總權益</span><br><strong id="bal-equity">--</strong></div>
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <div id="steps-list"></div>
+
+  <!-- Balance After -->
+  <div class="card" id="balance-after" style="display:none;">
+    <h3 class="mb-8">執行後餘額</h3>
+    <div class="grid-3">
+      <div><span class="muted">可用 USDT</span><br><strong id="post-available">--</strong></div>
+      <div><span class="muted">總權益</span><br><strong id="post-equity">--</strong></div>
+      <div><span class="muted">變動</span><br><strong id="post-change">--</strong></div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="card" id="summary-card" style="display:none;">
+    <div class="flex flex-between flex-center">
+      <h3>執行結果</h3>
+      <span class="badge" id="summary-badge">--</span>
+    </div>
+    <p id="summary-text" class="muted mt-8"></p>
+  </div>
+
+  <script>
+    const EXEC = window.__EXEC_DATA__ || {};
+
+    // Balance
+    if (EXEC.balance) {
+      document.getElementById('balance-card').style.display = 'block';
+      document.getElementById('bal-available').textContent = '$' + EXEC.balance.availableUSDT?.toLocaleString(undefined, {maximumFractionDigits:2});
+      document.getElementById('bal-equity').textContent = '$' + EXEC.balance.totalEquity?.toLocaleString(undefined, {maximumFractionDigits:2});
+    }
+
+    // Steps
+    if (EXEC.steps) {
+      const list = document.getElementById('steps-list');
+      EXEC.steps.forEach((step, i) => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        const statusClass = step.status === 'success' ? 'status-success' :
+                           step.status === 'failed' ? 'status-failed' :
+                           step.status === 'executing' ? 'status-executing' : 'status-pending';
+        const statusText = step.status === 'success' ? '成功' :
+                          step.status === 'failed' ? '失敗' :
+                          step.status === 'executing' ? '執行中' :
+                          step.status === 'skipped' ? '跳過' : '等待中';
+        div.innerHTML = `
+          <div class="flex flex-between flex-center">
+            <div class="flex flex-center gap-8">
+              <span class="status-dot ${statusClass}"></span>
+              <strong>步驟 ${step.stepIndex + 1}</strong>
+              <span class="badge badge-blue">${step.type || '--'}</span>
+            </div>
+            <span class="muted">${statusText}</span>
+          </div>
+          ${step.msg ? `<p class="muted mt-8" style="font-size:0.8rem;">${step.msg}</p>` : ''}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // Balance After
+    if (EXEC.balanceAfter) {
+      document.getElementById('balance-after').style.display = 'block';
+      document.getElementById('post-available').textContent = '$' + EXEC.balanceAfter.availableUSDT?.toLocaleString(undefined, {maximumFractionDigits:2});
+      document.getElementById('post-equity').textContent = '$' + EXEC.balanceAfter.totalEquity?.toLocaleString(undefined, {maximumFractionDigits:2});
+      const change = EXEC.balanceAfter.change || 0;
+      const changeEl = document.getElementById('post-change');
+      changeEl.textContent = (change >= 0 ? '+' : '') + '$' + change.toLocaleString(undefined, {maximumFractionDigits:2});
+      changeEl.className = change >= 0 ? 'price-up' : 'price-down';
+    }
+
+    // Summary
+    if (EXEC.summary) {
+      document.getElementById('summary-card').style.display = 'block';
+      const badge = document.getElementById('summary-badge');
+      const allSuccess = EXEC.summary.failed === 0;
+      badge.textContent = allSuccess ? '全部成功' : `${EXEC.summary.failed} 步失敗`;
+      badge.className = 'badge ' + (allSuccess ? 'badge-green' : 'badge-red');
+      document.getElementById('summary-text').textContent =
+        `${EXEC.summary.planName || '計劃'}: ${EXEC.summary.success}/${EXEC.summary.total} 步驟成功執行`;
+    }
+  </script>
+</body>
+</html>

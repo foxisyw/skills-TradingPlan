@@ -1,0 +1,36 @@
+{
+  "name": "BTC 做多策略 — 穩健突破",
+  "tag": "穩健",
+  "direction": "long",
+  "planExplain": "BTC 目前在 EMA7 上方運行，RSI 處於中性區域，短期動能偏多。以 500 USDT 保證金，2x 槓桿做多，止盈目標 +3%，止損 -2%。",
+  "params": {
+    "entry": 87500,
+    "tp": 90125,
+    "sl": 85750,
+    "margin": 500,
+    "leverage": 2
+  },
+  "risk": {
+    "maxProfit": "+$30",
+    "maxLoss": "-$20",
+    "riskReward": "1:1.5"
+  },
+  "executionSteps": [
+    {
+      "action": "市價做多 BTC-USDT-SWAP",
+      "type": "market",
+      "price": 87500,
+      "size": "0.01 BTC (≈$875)"
+    },
+    {
+      "action": "設置止盈 @ $90,125",
+      "type": "tp",
+      "price": 90125
+    },
+    {
+      "action": "設置止損 @ $85,750",
+      "type": "sl",
+      "price": 85750
+    }
+  ]
+}

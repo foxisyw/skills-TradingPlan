@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Plan</title>
+  <link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+  <!-- Agent replaces PLAN_DATA with actual plan JSON -->
+  <script>const PLAN = window.__PLAN_DATA__ || {};</script>
+
+  <div id="plan-container"></div>
+
+  <script>
+    const container = document.getElementById('plan-container');
+    if (!PLAN.name) {
+      container.innerHTML = '<div class="alert alert-info">等待計劃生成中...</div>';
+    } else {
+      const tagClass = PLAN.tag === '進取' ? 'badge-red' : PLAN.tag === '穩健' ? 'badge-blue' : 'badge-green';
+      const dirClass = PLAN.direction === 'long' ? 'price-up' : 'price-down';
+      const dirText = PLAN.direction === 'long' ? '做多' : '做空';
+
+      let html = `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>${PLAN.name || '交易計劃'}</h2>
+              <span class="badge ${tagClass}">${PLAN.tag || '穩健'}</span>
+              <span class="badge ${dirClass === 'price-up' ? 'badge-green' : 'badge-red'}" style="margin-left:4px;">${dirText}</span>
+            </div>
+          </div>
+          ${PLAN.planExplain ? `<p class="muted" style="margin-bottom:12px;">${PLAN.planExplain}</p>` : ''}
+        </div>
+      `;
+
+      // Params summary
+      if (PLAN.params) {
+        const p = PLAN.params;
+        html += `
+          <div class="card">
+            <h3 class="mb-8">計劃參數</h3>
+            <div class="grid-2" style="font-size:0.85rem;">
+              <div><span class="muted">入場價</span><br><strong>$${parseFloat(p.entry).toLocaleString()}</strong></div>
+              <div><span class="muted">保證金</span><br><strong>$${parseFloat(p.margin).toLocaleString()}</strong></div>
+              <div><span class="muted">止盈</span><br><strong class="price-up">$${parseFloat(p.tp).toLocaleString()}</strong></div>
+              <div><span class="muted">止損</span><br><strong class="price-down">$${parseFloat(p.sl).toLocaleString()}</strong></div>
+              <div><span class="muted">槓桿</span><br><strong>${p.leverage || 1}x</strong></div>
+              <div><span class="muted">方向</span><br><strong class="${dirClass}">${dirText}</strong></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Execution steps table
+      if (PLAN.executionSteps && PLAN.executionSteps.length > 0) {
+        html += `
+          <div class="card">
+            <h3 class="mb-8">執行步驟</h3>
+            <table>
+              <thead><tr><th>#</th><th>操作</th><th>類型</th><th>價格</th></tr></thead>
+              <tbody>
+        `;
+        PLAN.executionSteps.forEach((step, i) => {
+          const typeLabels = {
+            market: '市價', limit: '限價', tp: '止盈', sl: '止損',
+            option_buy: '期權買入', option_sell: '期權賣出',
+            grid_bot: '網格機器人', dca_bot: 'DCA',
+          };
+          html += `<tr>
+            <td>${i + 1}</td>
+            <td>${step.action || '--'}</td>
+            <td><span class="badge badge-blue">${typeLabels[step.type] || step.type}</span></td>
+            <td>${step.price ? '$' + parseFloat(step.price).toLocaleString() : '市價'}</td>
+          </tr>`;
+        });
+        html += '</tbody></table></div>';
+      }
+
+      // Risk/Reward
+      if (PLAN.risk) {
+        html += `
+          <div class="card">
+            <h3 class="mb-8">風險收益</h3>
+            <div class="grid-3" style="text-align:center;">
+              <div>
+                <span class="muted">最大收益</span>
+                <div class="price-up" style="font-size:1.1rem; font-weight:700;">${PLAN.risk.maxProfit || '--'}</div>
+              </div>
+              <div>
+                <span class="muted">最大虧損</span>
+                <div class="price-down" style="font-size:1.1rem; font-weight:700;">${PLAN.risk.maxLoss || '--'}</div>
+              </div>
+              <div>
+                <span class="muted">風險比</span>
+                <div style="font-size:1.1rem; font-weight:700;">${PLAN.risk.riskReward || '--'}</div>
+              </div>
+            </div>
+            ${PLAN.risk.warning ? `<div class="alert alert-warning mt-12">${PLAN.risk.warning}</div>` : ''}
+          </div>
+        `;
+      }
+
+      // Action buttons
+      html += `
+        <div class="flex flex-col gap-8 mt-16">
+          <button class="btn btn-success btn-block" a2ui-action="execute_plan">確認執行</button>
+          <div class="grid-2">
+            <button class="btn btn-outline btn-block" a2ui-action="adjust_plan">調整計劃</button>
+            <button class="btn btn-outline btn-block" a2ui-action="generate_more">換一個策略</button>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generating Plan...</title>
+  <link rel="stylesheet" href="shared/styles.css">
+  <style>
+    .reasoning-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: var(--text-secondary);
+    }
+    .thinking-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .brain-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--purple-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .progress-bar {
+      height: 3px;
+      background: var(--border-light);
+      border-radius: 2px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      border-radius: 2px;
+      animation: progress 8s ease-in-out forwards;
+    }
+    @keyframes progress {
+      0% { width: 0%; }
+      30% { width: 30%; }
+      60% { width: 60%; }
+      90% { width: 85%; }
+      100% { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="thinking-header">
+    <div class="brain-icon">🧠</div>
+    <h2>AI 正在分析<span class="thinking-dots"></span></h2>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-bar-fill"></div>
+  </div>
+
+  <div class="reasoning-box" id="reasoning">
+    正在分析市場數據和帳戶狀態...
+  </div>
+
+  <p class="muted mt-12" style="text-align:center;">MiniMax M2.5 正在為你制定最佳交易策略</p>
+
+  <script>
+    // Agent updates this by replacing the reasoning text
+    const reasoningEl = document.getElementById('reasoning');
+    if (window.__REASONING_TEXT__) {
+      reasoningEl.textContent = window.__REASONING_TEXT__;
+    }
+  </script>
+</body>
+</html>
