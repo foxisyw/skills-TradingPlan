@@ -1,0 +1,64 @@
+{
+  "planId": "spot-btc-long-001",
+  "name": "現貨做多 BTC",
+  "tag": "保守",
+  "icon": "🟢",
+  "direction": "long",
+  "asset": "BTC",
+  "productType": "spot",
+  "desc": "以市價買入 BTC 現貨，設置止盈止損",
+  "fit": "保守型交易者，不想使用槓桿",
+  "planExplain": "目前 BTC 價格在 EMA7 上方，RSI 55 偏強但未超買，短線動能向上。以市價買入現貨，止盈設在近期阻力位 $90,125，止損設在 EMA25 支撐下方 $85,750。無槓桿，風險有限。",
+  "analysis": "BTC $87,500, EMA7 > EMA25 金叉, RSI 55, 24H +2.3%, Funding Rate +0.01%",
+  "signals": {
+    "fundingRate": "+0.01%",
+    "openInterest": "32.5B USDT",
+    "oiChange24h": "+2.3%",
+    "lsRatio": "1.05",
+    "signalSummary": "偏多信號"
+  },
+  "params": {
+    "entry": 87500,
+    "tp": 90125,
+    "sl": 85750,
+    "margin": 500,
+    "leverage": 1,
+    "instId": "BTC-USDT"
+  },
+  "executionSteps": [
+    {
+      "step": 1,
+      "action": "以市價買入 BTC 現貨",
+      "type": "market",
+      "instId": "BTC-USDT",
+      "side": "buy",
+      "price": 87500,
+      "size": "500 USDT",
+      "note": "EMA7 > EMA25 金叉，趨勢偏多",
+      "pl": null
+    },
+    {
+      "step": 2,
+      "action": "設置止盈 @ $90,125",
+      "type": "tp",
+      "price": 90125,
+      "note": "近期阻力位",
+      "pl": "+$15"
+    },
+    {
+      "step": 3,
+      "action": "設置止損 @ $85,750",
+      "type": "sl",
+      "price": 85750,
+      "note": "EMA25 支撐下方",
+      "pl": "-$10"
+    }
+  ],
+  "risk": {
+    "maxProfit": "+$15",
+    "maxLoss": "-$10",
+    "riskReward": "1:1.5",
+    "accountRiskPct": "1%"
+  },
+  "reasoning": "用戶看漲 BTC，投入 500U，偏好保守。現貨無槓桿最適合。"
+}

@@ -1,0 +1,44 @@
+{
+  "planId": "grid-btc-001",
+  "name": "BTC 現貨網格",
+  "tag": "穩健",
+  "icon": "🔲",
+  "direction": "neutral",
+  "asset": "BTC",
+  "productType": "grid_bot",
+  "desc": "在 $80,000-$95,000 區間自動低買高賣",
+  "fit": "認為市場將震盪的交易者",
+  "planExplain": "BTC 過去兩週在 $80,000-$95,000 區間震盪。設置 10 格網格機器人自動在區間內低買高賣，預計每格利潤約 1.5%。投入 500 USDT。",
+  "params": {
+    "entry": 87500,
+    "tp": 95000,
+    "sl": 80000,
+    "margin": 500,
+    "leverage": 1,
+    "instId": "BTC-USDT"
+  },
+  "executionSteps": [
+    {
+      "step": 1,
+      "action": "啟動 BTC 現貨網格機器人",
+      "type": "grid_bot",
+      "price": null,
+      "size": "500 USDT 投入",
+      "note": "在 $80,000-$95,000 區間自動低買高賣",
+      "pl": null,
+      "gridParams": {
+        "maxPx": 95000,
+        "minPx": 80000,
+        "gridNum": 10,
+        "investmentUsd": 500
+      }
+    }
+  ],
+  "risk": {
+    "maxProfit": "視震盪次數而定",
+    "maxLoss": "-$500（若 BTC 跌破 $80,000）",
+    "riskReward": "N/A（網格策略）",
+    "warning": "若 BTC 單邊突破區間，網格策略將停止獲利。"
+  },
+  "reasoning": "用戶認為 BTC 震盪，網格機器人最適合。"
+}

@@ -1,0 +1,57 @@
+{
+  "planId": "swap-btc-short-001",
+  "name": "合約做空 BTC",
+  "tag": "穩健",
+  "icon": "🔴",
+  "direction": "short",
+  "asset": "BTC",
+  "productType": "swap",
+  "desc": "做空 BTC 永續合約，3 倍槓桿",
+  "fit": "有合約經驗的交易者",
+  "planExplain": "BTC 在 $88,000 遇到強阻力，RSI 68 接近超買，資金費率偏高顯示多方擁擠。以 3 倍槓桿做空，止盈設在 $84,500 支撐位，止損設在 $89,500。",
+  "analysis": "BTC $88,000, RSI 68 接近超買, Funding Rate +0.03% 偏高, EMA7 趨平",
+  "params": {
+    "entry": 88000,
+    "tp": 84500,
+    "sl": 89500,
+    "margin": 500,
+    "leverage": 3,
+    "instId": "BTC-USDT-SWAP"
+  },
+  "executionSteps": [
+    {
+      "step": 1,
+      "action": "市價做空 BTC-USDT-SWAP",
+      "type": "market",
+      "instId": "BTC-USDT-SWAP",
+      "side": "sell",
+      "price": 88000,
+      "size": "500 USDT 保證金, 3x 槓桿",
+      "note": "RSI 68 接近超買，阻力位做空",
+      "pl": null
+    },
+    {
+      "step": 2,
+      "action": "止盈 @ $84,500",
+      "type": "tp",
+      "price": 84500,
+      "note": "前期支撐位",
+      "pl": "+$59.66"
+    },
+    {
+      "step": 3,
+      "action": "止損 @ $89,500",
+      "type": "sl",
+      "price": 89500,
+      "note": "突破阻力即止損",
+      "pl": "-$25.57"
+    }
+  ],
+  "risk": {
+    "maxProfit": "+$59.66",
+    "maxLoss": "-$25.57",
+    "riskReward": "1:2.3",
+    "accountRiskPct": "2.6%"
+  },
+  "reasoning": "用戶看空 BTC，500U 資金。RSI 超買 + 資金費率偏高支持做空判斷。"
+}

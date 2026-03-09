@@ -1,10 +1,7 @@
 {
-  "name": "cex-trading-agent-tools",
-  "version": "1.0.0",
+  "name": "cex-trading-plan-tools",
+  "version": "2.0.0",
   "type": "module",
   "private": true,
-  "dependencies": {
-    "dotenv": "^16.4.0",
-    "technicalindicators": "^3.1.0"
-  }
+  "dependencies": {}
 }

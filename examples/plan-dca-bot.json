@@ -1,0 +1,47 @@
+{
+  "planId": "dca-btc-001",
+  "name": "BTC 現貨 DCA",
+  "tag": "保守",
+  "icon": "📊",
+  "direction": "long",
+  "asset": "BTC",
+  "productType": "dca_bot",
+  "desc": "分批買入 BTC，價格越跌買越多",
+  "fit": "長線看多、想攤平成本的交易者",
+  "planExplain": "使用 Martingale DCA 策略：初始買入 100 USDT，每跌 3% 加倉 50 USDT（1.5 倍遞增），最多加倉 3 次。總成本平均下來遠低於單次入場。到達 3% 利潤時自動止盈。",
+  "params": {
+    "entry": 87500,
+    "tp": 90125,
+    "sl": 75000,
+    "margin": 437,
+    "leverage": 1,
+    "instId": "BTC-USDT"
+  },
+  "executionSteps": [
+    {
+      "step": 1,
+      "action": "啟動 BTC 現貨 DCA 機器人",
+      "type": "dca_bot",
+      "price": null,
+      "size": "初始 100 USDT + 最多 3 次加倉",
+      "note": "分批買入，攤平成本",
+      "pl": null,
+      "dcaParams": {
+        "initOrdAmt": 100,
+        "safetyOrdAmt": 50,
+        "maxSafetyOrds": 3,
+        "pxSteps": 0.03,
+        "pxStepsMult": 1.2,
+        "volMult": 1.5,
+        "tpPct": 0.03
+      }
+    }
+  ],
+  "risk": {
+    "maxProfit": "視加倉次數而定（約 3% 止盈）",
+    "maxLoss": "-$437（若 BTC 歸零，幾乎不可能）",
+    "riskReward": "N/A（DCA 策略）",
+    "warning": "DCA 策略在持續下跌行情中會持續加倉，總投入可能超出預期。"
+  },
+  "reasoning": "用戶長線看多，DCA 攤平成本最適合。"
+}

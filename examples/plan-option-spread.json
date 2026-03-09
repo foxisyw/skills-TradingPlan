@@ -1,0 +1,61 @@
+{
+  "planId": "option-btc-bull-spread-001",
+  "name": "BTC 牛市看漲價差",
+  "tag": "穩健",
+  "icon": "📈",
+  "direction": "long",
+  "asset": "BTC",
+  "productType": "option",
+  "desc": "買入低行權價 Call + 賣出高行權價 Call，降低成本",
+  "fit": "看漲但想控制成本的交易者",
+  "planExplain": "買入 $85,000 Call 並賣出 $95,000 Call，形成牛市看漲價差。淨權利金成本約 $20，最大收益約 $80。風險有限，收益有上限但 R/R 比優秀。到期日選擇 2 週後，時間衰減影響較小。",
+  "analysis": "BTC $87,500, 看漲趨勢確認，選擇定義風險的期權策略",
+  "params": {
+    "entry": 85000,
+    "tp": 95000,
+    "sl": 82000,
+    "margin": 20,
+    "leverage": 1,
+    "instId": "BTC-USD-260326-85000-C"
+  },
+  "executionSteps": [
+    {
+      "step": 1,
+      "action": "買入 BTC Call 期權, Strike $85,000, 到期 2026-03-26",
+      "type": "option_buy",
+      "instId": "BTC-USD-260326-85000-C",
+      "price": 85000,
+      "premiumBtc": 0.035,
+      "premiumUsd": 30.63,
+      "contracts": 1,
+      "expiry": "2026-03-26",
+      "optType": "C",
+      "size": "1 張 Call (0.01 BTC), 權利金 $30.63",
+      "note": "ITM Call，delta 較高，方向性更強",
+      "pl": null
+    },
+    {
+      "step": 2,
+      "action": "賣出 BTC Call 期權, Strike $95,000, 到期 2026-03-26",
+      "type": "option_sell",
+      "instId": "BTC-USD-260326-95000-C",
+      "price": 95000,
+      "premiumBtc": 0.012,
+      "premiumUsd": 10.50,
+      "contracts": 1,
+      "expiry": "2026-03-26",
+      "optType": "C",
+      "size": "1 張 Call (0.01 BTC), 收取權利金 $10.50",
+      "note": "OTM Call，降低淨成本",
+      "pl": null
+    }
+  ],
+  "risk": {
+    "maxProfit": "+$79.87",
+    "maxLoss": "-$20.13",
+    "riskReward": "1:3.97",
+    "accountRiskPct": "0.2%",
+    "warning": "期權有時間衰減風險。到期前 BTC 需漲至 $87,013 以上才能盈利（損益平衡點）。"
+  },
+  "reasoning": "用戶看漲 BTC 但想控制風險。牛市價差定義最大虧損，R/R 比接近 1:4。"
+}
